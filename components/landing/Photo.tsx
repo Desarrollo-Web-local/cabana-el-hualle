@@ -13,6 +13,7 @@ export default function Photo({
   sizes = "100vw",
   hero = false,
   imgClassName = "",
+  style,
 }: {
   media?: Media;
   alt: string;
@@ -21,13 +22,15 @@ export default function Photo({
   /** Solo la portada: precarga con prioridad alta */
   hero?: boolean;
   imgClassName?: string;
+  /** Estilos del contenedor (por ejemplo aspectRatio) */
+  style?: React.CSSProperties;
 }) {
   if (!media) {
-    return <div className={`relative overflow-hidden bg-piedra/30 ${className}`} role="img" aria-label={alt} />;
+    return <div className={`relative overflow-hidden bg-lino ${className}`} style={style} role="img" aria-label={alt} />;
   }
   const remote = /^https?:\/\//.test(media.url);
   return (
-    <div className={`relative overflow-hidden bg-piedra/30 ${className}`}>
+    <div className={`relative overflow-hidden bg-lino ${className}`} style={style}>
       <Image
         src={media.url}
         alt={media.alt || media.caption || alt}

@@ -3,15 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import { IconWhatsapp } from "@/components/Icons";
+import { SITE, whatsappUrl } from "@/lib/site";
 
 const LINKS = [
   { href: "#la-casa", label: "La casa" },
   { href: "#galeria", label: "Galería" },
+  { href: "#servicios", label: "Comodidades" },
   { href: "#ubicacion", label: "Ubicación" },
+  { href: "#resenas", label: "Reseñas" },
+  { href: "#anfitriones", label: "Contacto" },
 ];
 
-/** Nav transparente sobre la portada; sólida en coigue al hacer scroll */
-export default function Nav() {
+/**
+ * Encabezado fijo: transparente sobre la portada (texto claro) y sólido en cuanto se hace scroll.
+ * Logo, enlaces (desktop) y "Reservar por WhatsApp".
+ */
+export default function Nav({ whatsapp, hostName }: { whatsapp: string; hostName: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -56,67 +64,94 @@ export default function Nav() {
   }, [open]);
 
   const solid = scrolled || open;
+  const reserveUrl = whatsappUrl(whatsapp, `Hola ${hostName}, quiero reservar una estadía en Cabaña El Hualle.`);
 
   return (
     <header
-      className={`on-dark fixed inset-x-0 top-0 z-50 text-ceniza transition-colors duration-300 ${
-        solid ? "bg-coigue" : "bg-transparent"
+      data-solid={solid || undefined}
+      className={`group/nav fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow,color] duration-300 ease-out motion-reduce:transition-none ${
+        solid
+          ? "border-piedra/40 bg-ceniza/95 text-coigue shadow-sm backdrop-blur-md"
+          : "on-dark border-transparent bg-transparent text-ceniza"
       }`}
     >
-      <div className="wrap flex h-16 items-center justify-between md:h-20">
-        <a href="#inicio" className="-m-1 flex items-center gap-3 p-1" aria-label="Cabaña El Hualle, ir al inicio">
-          <Logo size={48} priority />
+      <div className="wrap flex h-16 items-center justify-between gap-6 md:h-20">
+        <a href="#inicio" className="group -m-1 flex items-center gap-3 p-1" aria-label={`${SITE.name}, ir al inicio`}>
+          <Logo size={44} priority alt="" className="transition-transform duration-300 group-hover:rotate-6" />
+          <span className="font-display text-21 leading-none font-semibold tracking-tight md:text-22">{SITE.name}</span>
         </a>
 
-        <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-17 font-medium">
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex items-center gap-7 text-14 font-semibold tracking-[0.02em]">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="py-2 underline-offset-[0.35em] hover:underline">
+                <a
+                  href={l.href}
+                  className={`border-b-2 border-transparent py-2 transition-colors duration-200 ${
+                    solid ? "text-texto hover:border-roble hover:text-roble" : "text-ceniza/90 hover:border-durazno hover:text-white"
+                  }`}
+                >
                   {l.label}
                 </a>
               </li>
             ))}
-            <li>
-              <a href="#reservar" className="btn-line hover:bg-ceniza hover:text-coigue">
-                Reservar
-              </a>
-            </li>
           </ul>
         </nav>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="-mr-2 grid size-11 place-items-center md:hidden"
-          aria-expanded={open}
-          aria-controls="menu-movil"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
-        </button>
+        <div className="flex items-center gap-2">
+          <a
+            href={reserveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${solid ? "btn-forest" : "btn-glass !min-h-11 !px-5 !py-2.5 backdrop-blur-sm"} hidden sm:inline-flex`}
+          >
+            <IconWhatsapp size={18} />
+            Reservar por WhatsApp
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="-mr-2 grid size-11 place-items-center lg:hidden"
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
+          </button>
+        </div>
       </div>
 
       <div
         id="menu-movil"
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-16 bottom-0 bg-coigue md:hidden"
+        className="fixed inset-x-0 top-16 bottom-0 bg-ceniza text-coigue md:top-20 lg:hidden"
       >
-        <nav aria-label="Menú" className="wrap flex h-full flex-col justify-between pt-10 pb-[max(2rem,env(safe-area-inset-bottom))]">
-          <ul className="space-y-2">
-            {[...LINKS, { href: "#anfitriones", label: "Anfitriones" }, { href: "#resenas", label: "Reseñas" }].map((l) => (
+        <nav
+          aria-label="Menú"
+          className="wrap flex h-full flex-col justify-between overflow-y-auto pt-8 pb-[max(2rem,env(safe-area-inset-bottom))]"
+        >
+          <ul className="divide-y divide-piedra/50 border-y border-piedra/50">
+            {LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block py-2 font-display text-42 leading-tight">
+                <a href={l.href} onClick={() => setOpen(false)} className="block py-4 font-display text-28 font-semibold">
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
-          <a href="#reservar" onClick={() => setOpen(false)} className="btn-cta w-full">
-            Consultar fechas
-          </a>
+          <div className="mt-8 grid gap-3">
+            <a href={reserveUrl} target="_blank" rel="noopener noreferrer" className="btn-forest w-full">
+              <IconWhatsapp size={18} />
+              Reservar por WhatsApp
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+            <a href="#reservar" onClick={() => setOpen(false)} className="btn-soft w-full">
+              Consultar fechas
+            </a>
+          </div>
         </nav>
       </div>
     </header>

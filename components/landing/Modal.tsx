@@ -48,12 +48,12 @@ export default function Modal({
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="sheet m-auto max-h-[min(88dvh,760px)] overflow-y-auto overscroll-contain w-[min(92vw,680px)] rounded-[4px] bg-hueso p-0 text-coigue"
+        className="sheet m-auto max-h-[min(88dvh,760px)] overflow-y-auto overscroll-contain w-[min(92vw,680px)] rounded-[10px] bg-ceniza p-0 text-coigue"
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-6 border-b border-piedra bg-hueso px-6 pt-6 pb-4 md:px-9 md:pt-8">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-6 border-b border-piedra/60 bg-ceniza px-6 pt-6 pb-4 md:px-9 md:pt-8">
           <h2 id={titleId} className="text-27 md:text-33">
             {title}
           </h2>

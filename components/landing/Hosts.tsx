@@ -1,6 +1,6 @@
-import { Clock } from "lucide-react";
+import { Clock, Star } from "lucide-react";
 import type { Media } from "@/lib/content";
-import { whatsappUrl, type Site } from "@/lib/site";
+import { COPY, whatsappUrl, type Site } from "@/lib/site";
 import { IconWhatsapp } from "@/components/Icons";
 import Photo from "./Photo";
 
@@ -11,61 +11,74 @@ const namesOf = (text: string) =>
     .map((n) => n.trim())
     .filter(Boolean);
 
-/** Anfitriones: bloque centrado (máx. 900 px) sobre ceniza tintada con piedra */
+/** Anfitriones: tarjeta destacada con foto (o monograma), cita y contacto por WhatsApp */
 export default function Hosts({ site, photo }: { site: Site; photo?: Media }) {
   const { host } = site;
   const names = namesOf(host.name);
   const plural = names.length > 1;
-  // Monograma "C y T" cuando no hay foto cargada en /admin
-  const monogram = names.map((n) => n.charAt(0).toUpperCase()).join(" y ") || "EH";
+  // Iniciales para el monograma cuando no hay foto cargada en /admin
+  const initials = names.length ? names.map((n) => n.charAt(0).toUpperCase()) : ["E", "H"];
   const message = `Hola ${host.name}, quiero hacer una consulta sobre Cabaña El Hualle.`;
 
   return (
-    <section
-      id="anfitriones"
-      aria-labelledby="anfitriones-titulo"
-      className="bg-[color-mix(in_srgb,var(--color-piedra)_15%,var(--color-ceniza))] py-20 md:py-28"
-    >
+    <section id="anfitriones" aria-labelledby="anfitriones-titulo" className="border-y border-piedra/40 bg-hueso py-20 md:py-24">
       <div className="wrap">
-        <div className="mx-auto flex max-w-[900px] flex-col items-center text-center">
+        <div className="card-raised mx-auto flex max-w-4xl flex-col items-center gap-8 p-7 md:flex-row md:p-12" data-reveal>
           {photo ? (
             <Photo
               media={photo}
               alt={plural ? `${host.name}, anfitriones de la cabaña` : `${host.name}, anfitrión de la cabaña`}
-              className="size-28 rounded-full md:size-32"
-              sizes="128px"
+              className="size-28 shrink-0 rounded-full border-4 border-white shadow-md md:size-36"
+              sizes="144px"
             />
           ) : (
+            // Monograma: iniciales en Fraunces regular y un "&" cursivo más chico y liviano entre ellas,
+            // apoyado en la misma línea base para que el conjunto quede equilibrado
             <span
               aria-hidden
-              className="grid size-28 place-items-center rounded-full bg-coigue font-display text-27 text-ceniza md:size-32 md:text-33"
+              className="flex size-28 shrink-0 items-center justify-center rounded-full border-4 border-white bg-pino font-display text-ceniza shadow-md ring-1 ring-liquen/40 ring-inset md:size-36"
             >
-              {monogram}
+              <span className="flex items-baseline gap-[0.12em] text-[2.5rem] leading-none font-normal md:text-[3.25rem]">
+                {initials.map((c, i) => (
+                  <span key={i} className="contents">
+                    {i > 0 && <span className="text-[0.55em] font-light text-liquen italic">&amp;</span>}
+                    <span>{c}</span>
+                  </span>
+                ))}
+              </span>
             </span>
           )}
 
-          <h2 id="anfitriones-titulo" className="mt-8 text-33 md:text-42">
-            {host.name}, {plural ? "tus anfitriones" : "tu anfitrión"}
-          </h2>
+          <div className="flex-1 text-center md:text-left">
+            <ul className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
+              <li className="inline-flex items-center gap-1.5 rounded-full border border-piedra/60 bg-lino px-3 py-1 text-12 font-semibold text-roble">
+                <Star size={13} aria-hidden fill="currentColor" />
+                {host.rating} de 5 en {host.reviews} reseñas
+              </li>
+              <li className="rounded-full bg-coigue/10 px-3 py-1 text-12 font-semibold text-coigue">
+                {plural ? "Anfitriones" : "Anfitrión"} de la cabaña
+              </li>
+            </ul>
 
-          <blockquote className="mt-8 max-w-[42ch] font-display text-21 leading-snug tracking-[-0.01em] md:text-27">
-            <p>{host.quote}</p>
-          </blockquote>
+            <h2 id="anfitriones-titulo" className="mt-4 text-27 md:text-28">
+              {COPY.hosts.title}: {host.name}
+            </h2>
 
-          <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row sm:gap-8">
-            <p className="flex items-center gap-2 text-17">
-              <Clock size={18} strokeWidth={1.75} aria-hidden className="text-roble" />
-              {host.response}
-            </p>
-            <a
-              href={whatsappUrl(site.whatsapp, message)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline"
-            >
-              <IconWhatsapp size={20} />
-              Escribir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
+            <blockquote className="mt-4 text-texto">
+              <p>“{host.quote}”</p>
+            </blockquote>
+
+            <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row md:justify-start">
+              <a href={whatsappUrl(site.whatsapp, message)} target="_blank" rel="noopener noreferrer" className="btn-forest">
+                <IconWhatsapp size={18} />
+                Contactar {plural ? "a los anfitriones" : "al anfitrión"}
+                <span className="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
+              </a>
+              <p className="flex items-center gap-1.5 text-14 text-texto">
+                <Clock size={16} aria-hidden className="text-roble" />
+                {host.response}
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -25,3 +25,5 @@ npm-debug.log*
 
 # fotos originales (sin comprimir), no subir
 /fotos-origen/
+
+_stitch-ref/

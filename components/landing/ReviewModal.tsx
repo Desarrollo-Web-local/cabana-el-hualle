@@ -56,7 +56,7 @@ export default function ReviewModal() {
   }
 
   const field =
-    "mt-1.5 w-full rounded-[2px] border border-piedra bg-white px-3.5 py-2.5 text-17 text-coigue focus:border-rio focus:outline-2 focus:outline-rio";
+    "mt-1.5 w-full rounded-md border border-[#727973] bg-white px-3.5 py-2.5 text-17 text-coigue focus:border-rio focus:outline-2 focus:outline-rio";
 
   return (
     <>
@@ -67,7 +67,7 @@ export default function ReviewModal() {
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="sheet m-auto w-[min(92vw,520px)] rounded-[2px] bg-ceniza p-0 text-coigue"
+        className="sheet m-auto w-[min(92vw,520px)] rounded-[10px] bg-ceniza p-0 text-coigue"
         onClick={(e) => {
           if (e.target === dialogRef.current) close();
         }}
@@ -76,7 +76,7 @@ export default function ReviewModal() {
           <button
             type="button"
             onClick={close}
-            className="absolute top-3 right-3 grid size-11 place-items-center rounded-[2px] text-coigue/70 hover:text-coigue"
+            className="absolute top-3 right-3 grid size-11 place-items-center rounded-md text-coigue/70 hover:text-coigue"
             aria-label="Cerrar"
           >
             <X size={22} aria-hidden />

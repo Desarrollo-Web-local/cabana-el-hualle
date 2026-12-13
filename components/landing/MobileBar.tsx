@@ -32,14 +32,14 @@ export default function MobileBar({ price }: { price: string }) {
     <div
       inert={!show}
       aria-hidden={!show}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-piedra bg-ceniza text-coigue transition-transform duration-200 ease-out motion-reduce:transition-none md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-piedra/60 bg-ceniza/95 text-coigue shadow-[0_-4px_16px_rgb(8_34_23/0.08)] backdrop-blur-md transition-transform duration-200 ease-out motion-reduce:transition-none md:hidden ${
         show ? "translate-y-0" : "translate-y-full"
       }`}
     >
       <div className="wrap flex items-center justify-between gap-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         {price && (
           <p className="leading-tight whitespace-nowrap">
-            <span className="block text-14 text-coigue/75">Desde</span>
+            <span className="block text-14 text-texto">Desde</span>
             <span className="font-semibold">{price}</span> / noche
           </p>
         )}

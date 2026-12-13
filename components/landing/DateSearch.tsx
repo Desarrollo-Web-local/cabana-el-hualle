@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BOOKING_ARRIVAL_ID, nightsLabel, whatsappUrl } from "@/lib/site";
+import { BadgeCheck, MessageCircle, ShieldCheck } from "lucide-react";
+import { IconWhatsapp } from "@/components/Icons";
+import { BOOKING_ARRIVAL_ID, COPY, nightsLabel, whatsappUrl } from "@/lib/site";
 
 type Field = "llegada" | "salida";
 type Errors = Partial<Record<Field, string>>;
@@ -41,11 +43,18 @@ export default function DateSearch({
   hostName,
   maxGuests,
   minNights,
+  price,
+  airbnbUrl,
+  cancellation,
 }: {
   whatsapp: string;
   hostName: string;
   maxGuests: number;
   minNights: number;
+  /** Tarifa ya formateada ("$85.000"); vacía = no se muestra */
+  price: string;
+  airbnbUrl: string;
+  cancellation: string;
 }) {
   const [errors, setErrors] = useState<Errors>({});
   const [today, setToday] = useState<string>();
@@ -89,10 +98,10 @@ export default function DateSearch({
 
   const clear = (k: Field) => errors[k] && setErrors((e) => ({ ...e, [k]: undefined }));
 
-  const label = "block text-14 font-medium";
-  // Borde coigue al 55%: 3.5:1 sobre blanco (mínimo 3:1 para controles)
+  const label = "block text-12 font-bold tracking-[0.08em] uppercase text-texto";
+  // Borde gris verdoso: 3.4:1 sobre el fondo del campo (mínimo 3:1 para controles)
   const control =
-    "mt-1.5 block w-full min-h-12 rounded-[2px] border border-coigue/55 bg-white px-3.5 py-2.5 text-17 text-coigue aria-[invalid=true]:border-copihue aria-[invalid=true]:border-2";
+    "mt-1.5 block w-full min-h-12 rounded-md border border-[#727973] bg-hueso px-3.5 py-2.5 text-15 text-coigue focus:border-coigue aria-[invalid=true]:border-copihue aria-[invalid=true]:border-2";
   const error = (k: Field) => (
     <p id={`${ID[k]}-error`} aria-live="polite" className={errors[k] ? "mt-1.5 text-14 font-medium text-copihue" : undefined}>
       {errors[k] ?? ""}
@@ -101,26 +110,40 @@ export default function DateSearch({
   const describedBy = (k: Field) => (errors[k] ? `${ID[k]}-error` : undefined);
 
   const minDeparture = arrival ? addDays(arrival, minNights) : today ? addDays(today, minNights) : undefined;
+  const { booking } = COPY;
 
   return (
-    <section id="reservar" aria-labelledby="reservar-titulo" className="bg-hueso pt-6 pb-16 md:pt-0 md:pb-24">
+    <section id="reservar" aria-labelledby="reservar-titulo" className="relative z-10 bg-ceniza pb-4">
       <div className="wrap">
-        <div className="card relative p-5 sm:p-7 md:-mt-12 md:p-9">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h2 id="reservar-titulo" className="text-27 md:text-33">
-              Consulta fechas y reserva directo
-            </h2>
-            <p className="text-17 text-coigue/75">Mínimo {nightsLabel(minNights)}</p>
+        <div className="card-raised relative -mt-8 p-5 sm:p-7 md:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-piedra/50 pb-6">
+            <div>
+              <p className="eyebrow">{booking.eyebrow}</p>
+              <h2 id="reservar-titulo" className="mt-1 text-22 md:text-28">
+                {booking.title}
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {price && (
+                <p className="text-15 text-texto">
+                  Desde <strong className="font-display text-21 font-semibold text-coigue">{price}</strong> / noche
+                </p>
+              )}
+              <p className="inline-flex items-center gap-1.5 rounded-md bg-durazno/60 px-3 py-1.5 text-12 font-bold tracking-[0.04em] text-roble-oscuro">
+                <BadgeCheck size={15} aria-hidden />
+                Mínimo {nightsLabel(minNights)}
+              </p>
+            </div>
           </div>
 
           <form
             onSubmit={onSubmit}
             noValidate
-            className="mt-6 grid gap-x-5 gap-y-5 sm:grid-cols-2 md:mt-7 lg:grid-cols-[1fr_1fr_1fr_auto]"
+            className="mt-6 grid gap-x-4 gap-y-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]"
           >
             <div>
               <label htmlFor={ID.llegada} className={label}>
-                Llegada
+                Llegada (check-in)
               </label>
               <input
                 id={ID.llegada}
@@ -141,7 +164,7 @@ export default function DateSearch({
 
             <div>
               <label htmlFor={ID.salida} className={label}>
-                Salida
+                Salida (check-out)
               </label>
               <input
                 id={ID.salida}
@@ -159,7 +182,7 @@ export default function DateSearch({
 
             <div>
               <label htmlFor={ID.huespedes} className={label}>
-                Huéspedes
+                Huéspedes (máx. {maxGuests})
               </label>
               <select id={ID.huespedes} name="huespedes" defaultValue={Math.min(2, maxGuests)} className={control}>
                 {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
@@ -171,14 +194,38 @@ export default function DateSearch({
             </div>
 
             {/* El espacio superior iguala la altura de las etiquetas para alinear el botón con los campos */}
-            <div className="sm:pt-7 lg:pt-7">
-              <button type="submit" className="btn-cta w-full min-h-12 lg:w-auto">
-                Consultar fechas
+            <div className="sm:pt-[1.4rem]">
+              <button type="submit" className="btn-cta mt-1.5 w-full min-h-12 lg:w-auto">
+                <IconWhatsapp size={19} />
+                Consultar por WhatsApp
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </button>
             </div>
           </form>
 
-          <p className="mt-5 text-14 text-coigue/75">Reserva directa, sin comisiones de plataforma.</p>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-piedra/40 pt-4 text-14 text-texto">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="inline-flex items-center gap-1.5 font-medium text-coigue">
+                <MessageCircle size={16} aria-hidden className="text-roble" />
+                {booking.contact}
+              </span>
+              {airbnbUrl && (
+                <>
+                  <span aria-hidden>·</span>
+                  <a href={airbnbUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                    {booking.airbnb}
+                    <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                  </a>
+                </>
+              )}
+            </p>
+            {cancellation && (
+              <p className="inline-flex items-center gap-1.5 font-medium text-roble">
+                <ShieldCheck size={16} aria-hidden />
+                {cancellation}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>

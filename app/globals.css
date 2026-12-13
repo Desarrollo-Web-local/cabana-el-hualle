@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   Cabaña El Hualle: "Donde se juntan dos ríos"
-   Paleta del sur lluvioso de la Araucanía. Contraste verificado:
-   - piedra sobre coigue 5.9:1, blanco sobre copihue 7.3:1
-   - rio sobre ceniza 5.3:1, roble sobre ceniza 4.9:1
-   - piedra sobre ceniza (2.1:1) y rio sobre coigue (2.3:1) NO sirven para texto:
-     solo líneas y trazos decorativos.
+   Cabaña El Hualle: sistema visual basado en el diseño de referencia (Stitch).
+   Verde bosque profundo, cobre de madera y crema cálido.
+   Contraste verificado:
+   - coigue sobre ceniza 16:1, texto sobre ceniza 8.9:1
+   - blanco sobre roble 6.4:1, roble sobre ceniza 6.1:1
+   - liquen sobre pino 7.4:1, ceniza sobre pino 12:1
+   - piedra (líneas) NO sirve para texto
    ===================================================================== */
 @theme {
   --color-*: initial;
@@ -15,17 +16,24 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-coigue: #1e2b25; /* verde bosque profundo y frío */
-  --color-ceniza: #ecebe6; /* fondo base, ceniza volcánica */
-  --color-piedra: #9fa79c; /* piedra de río: líneas, texto secundario sobre oscuro */
-  --color-rio: #3c6670; /* agua: trazos del mapa, links */
-  --color-roble: #8b5a3c; /* madera: detalles cálidos */
-  --color-copihue: #a3233a; /* SOLO el CTA de reserva, errores y el punto de la cabaña */
-  --color-hueso: #f6f5f1; /* blanco roto: secciones alternas a ceniza */
+  --color-coigue: #082217; /* verde bosque profundo: títulos y fondos oscuros */
+  --color-pino: #1e382b; /* verde bosque medio: portada, CTA final, footer */
+  --color-ceniza: #fcf9f3; /* fondo base crema */
+  --color-hueso: #f6f3ed; /* secciones alternas */
+  --color-lino: #f0eee8; /* chips y tarjetas suaves */
+  --color-lino-oscuro: #ebe8e2; /* fondo del mapa */
+  --color-texto: #424844; /* texto secundario sobre claro */
+  --color-piedra: #c2c8c2; /* líneas y bordes */
+  --color-roble: #8e4e1e; /* cobre de madera: CTA y acentos */
+  --color-roble-oscuro: #713707; /* hover del CTA */
+  --color-durazno: #ffdbc7; /* fondo de avisos y detalles cálidos */
+  --color-liquen: #b0cdbb; /* texto secundario sobre oscuro */
+  --color-rio: #3c6670; /* agua: trazos del mapa, foco */
+  --color-copihue: #ba1a1a; /* SOLO errores */
 
   /* Alias de la paleta anterior: solo los usa el panel /admin */
   --color-niebla: var(--color-ceniza);
-  --color-arena: #e3e0d8;
+  --color-arena: #e5e2dc;
   --color-salvia: var(--color-rio);
   --color-salvia-claro: #dbe2e0;
   --color-musgo: #4c5a52;
@@ -33,21 +41,31 @@
   --color-corteza: var(--color-coigue);
   --color-miel: var(--color-roble);
 
-  --font-display: var(--font-young-serif), "Young Serif", Georgia, serif;
-  --font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
 
-  /* Escala modular 1.25 */
+  /* Escala tipográfica (valores del diseño de referencia) */
+  --text-12: 0.75rem;
   --text-14: 0.875rem;
+  --text-15: 0.9375rem;
   --text-17: 1.0625rem;
+  --text-18: 1.125rem;
   --text-21: 1.3125rem;
+  --text-22: 1.375rem;
   --text-27: 1.6875rem;
+  --text-28: 1.75rem;
   --text-33: 2.0625rem;
+  --text-36: 2.25rem;
+  --text-40: 2.5rem;
   --text-42: 2.625rem;
   --text-52: 3.25rem;
+  --text-56: 3.5rem;
   --text-66: 4.125rem;
   --text-84: 5.25rem;
 
-  --radius-photo: 2px;
+  --radius-photo: 8px;
+
+  --shadow-bosque: 0 16px 36px -10px rgb(30 56 43 / 0.12), 0 4px 12px -2px rgb(38 35 32 / 0.05);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -57,7 +75,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    accent-color: var(--color-rio);
+    accent-color: var(--color-roble);
     /* Al bloquear el scroll (lightbox, modales) la página no salta por la barra */
     scrollbar-gutter: stable;
   }
@@ -65,36 +83,45 @@
     background: var(--color-ceniza);
     color: var(--color-coigue);
     font-family: var(--font-sans);
-    font-size: var(--text-17);
+    font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   @media (min-width: 768px) {
     body {
-      font-size: 1.125rem;
+      font-size: var(--text-17);
     }
   }
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: -0.01em;
-    line-height: 1.1;
+    line-height: 1.15;
     text-wrap: balance;
+  }
+  /* Fraunces: terminaciones suavizadas (eje SOFT) y números alineados (precios, horas, nota) */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-variation-settings: "SOFT" 50;
+    font-variant-numeric: lining-nums;
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    background: color-mix(in srgb, var(--color-rio) 25%, transparent);
+    background: var(--color-durazno);
+    color: var(--color-roble-oscuro);
   }
   :focus-visible {
     outline: 2px solid var(--color-rio);
     outline-offset: 3px;
     border-radius: 2px;
   }
-  /* En fondos oscuros el rio no llega a 3:1: el foco pasa a ceniza */
+  /* En fondos oscuros el foco pasa a ceniza */
   .on-dark :focus-visible {
     outline-color: var(--color-ceniza);
   }
@@ -107,21 +134,21 @@
     text-decoration-thickness: 1px;
   }
   [id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 6rem;
   }
 }
 
-/* ---------- Contenedor: grilla de 12 columnas, alineada a la izquierda ---------- */
+/* ---------- Contenedor ---------- */
 @utility wrap {
   width: 100%;
-  max-width: 1360px;
+  max-width: 1280px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
 }
 @utility grid-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
+  column-gap: clamp(1rem, 3vw, 3rem);
 }
 
 /* ---------- Medida de lectura ---------- */
@@ -129,36 +156,151 @@
   max-width: 65ch;
 }
 
+/* ---------- Encabezados de sección ---------- */
+/* Rótulo pequeño en mayúsculas sobre cada título (cobre) */
+@utility eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-roble);
+}
+/* Título de sección: 28 px en móvil, 40 px en desktop */
+@utility title-section {
+  font-size: var(--text-28);
+  line-height: 1.25;
+  @media (min-width: 768px) {
+    font-size: var(--text-40);
+    line-height: 1.2;
+  }
+}
+/* Línea corta cobre bajo algunos títulos */
+@utility rule {
+  display: block;
+  width: 4rem;
+  height: 2px;
+  background: var(--color-roble);
+}
+
 /* ---------- Botones ---------- */
-/* CTA principal: el único elemento redondeado y el único en copihue */
+/* CTA principal en cobre */
 @utility btn-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
   min-height: 3rem;
-  padding: 0.8rem 1.6rem;
-  border-radius: 999px;
-  background: var(--color-copihue);
+  padding: 0.85rem 1.75rem;
+  border-radius: 6px;
+  background: var(--color-roble);
   color: #fff;
   font-weight: 600;
-  font-size: var(--text-17);
+  font-size: var(--text-15);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  box-shadow: 0 4px 12px -4px rgb(113 55 7 / 0.35);
+  transition:
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--color-roble-oscuro);
+    }
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Botón sólido verde (contacto con anfitriones, reservar en el nav) */
+@utility btn-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  background: var(--color-pino);
+  color: var(--color-ceniza);
+  font-weight: 600;
+  font-size: var(--text-15);
+  letter-spacing: 0.02em;
   line-height: 1.2;
   transition:
     background-color 200ms ease,
     transform 160ms var(--ease-out);
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      background: #8a1d31;
+      background: var(--color-roble);
     }
   }
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 }
 
-/* Acción secundaria única ("Escribir por WhatsApp"): misma forma que el CTA, solo borde.
-   Toma el color del texto: coigue sobre claro, ceniza sobre oscuro */
+/* Botón translúcido sobre foto oscura (portada, CTA final) */
+@utility btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 6px;
+  border: 1px solid rgb(252 249 243 / 0.35);
+  background: rgb(252 249 243 / 0.1);
+  color: var(--color-ceniza);
+  font-weight: 600;
+  font-size: var(--text-15);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: rgb(252 249 243 / 0.2);
+    }
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Botón suave con borde cálido (ver fotos, ver servicios, Instagram) */
+@utility btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  border: 1px solid rgb(142 78 30 / 0.2);
+  background: #fff;
+  color: var(--color-coigue);
+  font-weight: 600;
+  font-size: var(--text-15);
+  line-height: 1.2;
+  box-shadow: 0 1px 2px rgb(30 56 43 / 0.06);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--color-lino);
+      border-color: rgb(142 78 30 / 0.4);
+    }
+  }
+}
+
+/* Botón con borde que toma el color del texto */
 @utility btn-outline {
   display: inline-flex;
   align-items: center;
@@ -167,35 +309,16 @@
   min-height: 3rem;
   padding: 0.8rem 1.6rem;
   border: 1px solid currentColor;
-  border-radius: 999px;
+  border-radius: 6px;
   font-weight: 600;
-  font-size: var(--text-17);
+  font-size: var(--text-15);
   line-height: 1.2;
-  transition:
-    background-color 200ms ease,
-    transform 160ms var(--ease-out);
+  transition: background-color 200ms ease;
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       background: color-mix(in srgb, currentColor 8%, transparent);
     }
   }
-  &:active {
-    transform: scale(0.98);
-  }
-}
-
-/* Botón con borde (Reservar en el nav) */
-@utility btn-line {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  padding: 0.45rem 1.1rem;
-  border: 1px solid currentColor;
-  border-radius: 2px;
-  font-weight: 500;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
 }
 
 /* Link de texto subrayado */
@@ -203,7 +326,7 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
-  font-weight: 500;
+  font-weight: 600;
   transition: text-decoration-thickness 150ms ease;
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -212,16 +335,42 @@
   }
 }
 
-/* ---------- Tarjeta: SOLO buscador de fechas y habitaciones ---------- */
+/* ---------- Tarjetas ---------- */
+/* Borde cálido orgánico */
+@utility card-border {
+  border: 1px solid rgb(142 78 30 / 0.14);
+}
+/* Tarjeta blanca con borde cálido */
 @utility card {
   background: #fff;
-  border-radius: 4px;
-  box-shadow:
-    0 1px 2px rgb(30 43 37 / 0.06),
-    0 12px 32px -12px rgb(30 43 37 / 0.18);
+  border: 1px solid rgb(142 78 30 / 0.14);
+  border-radius: 8px;
+}
+/* Tarjeta destacada con sombra verde suave (buscador, anfitriones) */
+@utility card-raised {
+  background: #fff;
+  border: 1px solid rgb(142 78 30 / 0.14);
+  border-radius: 10px;
+  box-shadow: var(--shadow-bosque);
 }
 
-/* Fila con scroll horizontal sin barra visible (barra de confianza, carruseles móviles) */
+/* Etiqueta pequeña (capacidad, distancias) */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgb(194 200 194 / 0.6);
+  background: var(--color-lino);
+  color: var(--color-coigue);
+  font-size: var(--text-12);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+/* Fila con scroll horizontal sin barra visible (carruseles móviles) */
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -229,23 +378,7 @@
   }
 }
 
-/* ---------- Textura de tejuelas: SOLO en el CTA final (trazo ceniza al 5% sobre coigue) ---------- */
-@utility tejuelas {
-  position: relative;
-  isolation: isolate;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    opacity: 0.05;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23ecebe6' stroke-width='1.4'%3E%3Cpath d='M0 0a16 16 0 0 0 32 0M-16 16a16 16 0 0 0 32 0M16 16a16 16 0 0 0 32 0M0 32a16 16 0 0 0 32 0'/%3E%3Cpath d='M0 0v16M32 0v16M16 16v16'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 32px 32px;
-  }
-}
-
-/* ---------- Hero: la única animación automática ---------- */
+/* ---------- Portada: la única animación automática ---------- */
 @keyframes hero-photo {
   from {
     transform: scale(1.06);
@@ -265,6 +398,81 @@
   animation-delay: calc(var(--i, 0) * 120ms + 200ms);
 }
 
+/* Parallax suave de la foto de portada, ligado al scroll (sin JS).
+   Solo en navegadores con animation-timeline; en el resto la foto queda fija */
+@keyframes hero-parallax {
+  to {
+    transform: translate3d(0, 18%, 0);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-parallax {
+      animation: hero-parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+/* Señal "Descubre" bajo la portada: un vaivén lento que invita a bajar */
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+.scroll-cue {
+  animation: scroll-cue 2400ms var(--ease-in-out) infinite;
+}
+
+/* ---------- Aparición al hacer scroll (components/landing/Reveal.tsx) ---------- */
+/* Solo se oculta con JS; una vez visible no vuelve a animar. --i escalona elementos hermanos */
+.js [data-reveal]:not([data-visible]) {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+.js [data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Zoom leve de las fotos al pasar el mouse (solo con puntero fino: en táctil no hay hover real) */
+.photo-zoom {
+  transition: transform 700ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .photo-zoom {
+    transform: scale(1.04);
+  }
+}
+
+/* Botón flotante de WhatsApp: entra al dejar atrás la portada */
+.fab {
+  transition:
+    opacity 250ms var(--ease-out),
+    transform 250ms var(--ease-out),
+    background-color 200ms ease;
+}
+.fab:not([data-show]) {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.96);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fab:hover {
+    background-color: var(--color-roble);
+  }
+}
+.fab:active {
+  transform: scale(0.97);
+}
+
 /* ---------- Ríos que se dibujan al entrar en pantalla ---------- */
 /* Los trazos usan pathLength="1": el largo real no importa */
 .js .river-path {
@@ -273,11 +481,11 @@
 }
 /* Rótulos del mapa: tamaño en unidades del SVG compensado según el ancho del mapa (~14-15 px reales) */
 .map-label {
-  font-size: 24px;
+  font-size: 28px;
 }
 @media (min-width: 768px) {
   .map-label {
-    font-size: 15px;
+    font-size: 16px;
   }
 }
 .js .is-drawn .river-path {
@@ -296,7 +504,7 @@
 
 /* ---------- Lightbox (responde a la acción del usuario) ---------- */
 dialog.lightbox::backdrop {
-  background: rgb(18 26 22 / 0.92);
+  background: rgb(8 20 14 / 0.92);
 }
 dialog.lightbox[open] {
   animation: lightbox-in 240ms var(--ease-out);
@@ -308,7 +516,7 @@ dialog.lightbox[open] {
   }
 }
 dialog.sheet::backdrop {
-  background: rgb(18 26 22 / 0.55);
+  background: rgb(8 20 14 / 0.55);
 }
 
 /* ---------- Movimiento reducido ---------- */
@@ -318,8 +526,28 @@ dialog.sheet::backdrop {
   }
   .hero-photo,
   .hero-text,
+  .scroll-cue,
   dialog.lightbox[open] {
     animation: none;
+  }
+  /* Aparición: solo un fundido breve, sin desplazamiento */
+  .js [data-reveal]:not([data-visible]) {
+    transform: none;
+  }
+  .js [data-reveal] {
+    transition: opacity 400ms ease;
+    transition-delay: 0ms;
+  }
+  .photo-zoom {
+    transition: none;
+  }
+  .group:hover .photo-zoom {
+    transform: none;
+  }
+  .fab,
+  .fab:not([data-show]),
+  .fab:active {
+    transform: none;
   }
   .js .river-path {
     stroke-dasharray: none;
@@ -342,8 +570,8 @@ dialog.sheet::backdrop {
 }
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.1;
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.01em;
 }
 @utility btn {
@@ -351,17 +579,17 @@ dialog.sheet::backdrop {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 2px;
+  border-radius: 6px;
   padding: 0.7rem 1.25rem;
   font-weight: 500;
   font-size: 0.9375rem;
   transition: background-color 200ms ease;
 }
 @utility btn-primary {
-  background: var(--color-rio);
+  background: var(--color-pino);
   color: #fff;
   &:hover {
-    background: var(--color-coigue);
+    background: var(--color-roble);
   }
 }
 @utility btn-ghost {

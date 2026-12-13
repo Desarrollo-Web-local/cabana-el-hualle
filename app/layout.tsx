@@ -1,19 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Young_Serif } from "next/font/google";
+import { Fraunces, Hanken_Grotesk } from "next/font/google";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const youngSerif = Young_Serif({
+// Tipografías: Fraunces (serif de trazo suave, con eje "SOFT" que redondea las terminaciones) en títulos
+// y Hanken Grotesk, sans humanista y sobria, en el texto
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-young-serif",
+  style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-sans",
+  variable: "--font-hanken",
   display: "swap",
 });
 
@@ -39,12 +41,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1E2B25",
+  themeColor: "#082217",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" className={`${youngSerif.variable} ${instrumentSans.variable}`} suppressHydrationWarning>
+    <html lang="es-CL" className={`${fraunces.variable} ${hanken.variable}`} suppressHydrationWarning>
       <head>
         {/* Marca que hay JS antes de pintar: sin JS los ríos se ven completos, sin animación */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

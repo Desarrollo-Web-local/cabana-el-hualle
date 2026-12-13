@@ -1,9 +1,10 @@
+import { Quote } from "lucide-react";
 import type { Review } from "@/lib/content";
-import { PLACEHOLDER_REVIEWS, REVIEW_CATEGORIES, type Site } from "@/lib/site";
+import { COPY, PLACEHOLDER_REVIEWS, REVIEW_CATEGORIES, type Site } from "@/lib/site";
 import { Stars } from "@/components/Icons";
 import ReviewModal from "./ReviewModal";
 
-type Item = { id: string; text: string; name: string; detail: string };
+type Item = { id: string; text: string; name: string; detail: string; rating: number };
 
 const SHOWN = 4;
 
@@ -14,6 +15,7 @@ function buildItems(approved: Review[]): Item[] {
     text: r.comment,
     name: r.name,
     detail: r.stay_date ?? "",
+    rating: r.rating,
   }));
   // TODO: reemplazar por reseñas reales (PLACEHOLDER_REVIEWS en lib/site.ts)
   const placeholders: Item[] = PLACEHOLDER_REVIEWS.map((r) => ({
@@ -21,36 +23,42 @@ function buildItems(approved: Review[]): Item[] {
     text: r.text,
     name: r.name,
     detail: `${r.city}, ${r.month}`,
+    rating: 5,
   }));
   return [...real, ...placeholders].slice(0, SHOWN);
 }
 
-/** Lo que dicen quienes ya descansaron aquí: resumen centrado y 4 reseñas */
+/** Reseñas: nota general, barras por categoría y 4 opiniones en tarjetas */
 export default function Reviews({ site, reviews }: { site: Site; reviews: Review[] }) {
   const { rating, reviews: count } = site.host;
   const items = buildItems(reviews);
+  const { reviews: copy } = COPY;
 
   return (
-    <section id="resenas" aria-labelledby="resenas-titulo" className="bg-hueso py-20 md:py-28">
+    <section id="resenas" aria-labelledby="resenas-titulo" className="bg-ceniza py-20 md:py-28">
       <div className="wrap">
-        <h2 id="resenas-titulo" className="mx-auto max-w-[20ch] text-center text-42 md:text-52">
-          Lo que dicen quienes ya descansaron aquí
-        </h2>
-
-        {/* Resumen */}
-        <div className="mx-auto mt-12 flex max-w-[640px] flex-col items-center md:mt-14">
-          <p className="font-display text-66 leading-none md:text-84">{rating}</p>
-          <div className="mt-4 flex items-center gap-3">
-            <Stars value={Number(rating) || 5} size={18} />
-            <span className="text-17">{count} reseñas</span>
+        <div className="mx-auto max-w-3xl text-center" data-reveal>
+          <p className="eyebrow">{copy.eyebrow}</p>
+          <h2 id="resenas-titulo" className="title-section mt-2">
+            {copy.title}
+          </h2>
+          <div className="mt-6 flex items-center justify-center gap-4">
+            <p className="font-display text-52 leading-none font-bold">{rating}</p>
+            <div className="text-left">
+              <Stars value={Number(rating) || 5} size={20} />
+              <p className="mt-1 text-14 text-texto">{count} reseñas de huéspedes</p>
+            </div>
           </div>
+        </div>
 
-          <dl className="mt-10 grid w-full gap-x-10 gap-y-4 sm:grid-cols-2">
+        {/* Notas por categoría */}
+        <div className="card mx-auto mt-12 max-w-5xl p-6 md:p-8">
+          <dl className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
             {REVIEW_CATEGORIES.map((c) => (
               <div key={c.label} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5">
-                <dt className="text-17">{c.label}</dt>
-                <dd className="text-17 font-semibold tabular-nums">{c.score.toFixed(1)}</dd>
-                <dd className="col-span-2 h-1 overflow-hidden rounded-full bg-piedra/40" aria-hidden>
+                <dt className="text-14 font-medium">{c.label}</dt>
+                <dd className="text-14 font-semibold tabular-nums">{c.score.toFixed(1)} ★</dd>
+                <dd className="col-span-2 h-2 overflow-hidden rounded-full bg-lino" aria-hidden>
                   <span className="block h-full rounded-full bg-roble" style={{ width: `${(c.score / 5) * 100}%` }} />
                 </dd>
               </div>
@@ -58,30 +66,30 @@ export default function Reviews({ site, reviews }: { site: Site; reviews: Review
           </dl>
         </div>
 
-        {/* Reseñas: 2×2 en desktop, carrusel con scroll-snap en móvil */}
-        <ul
-          aria-label="Reseñas de huéspedes"
-          tabIndex={0}
-          className="no-scrollbar -mx-[clamp(1.25rem,5vw,4rem)] mt-14 flex snap-x snap-mandatory scroll-px-[clamp(1.25rem,5vw,4rem)] gap-6 overflow-x-auto px-[clamp(1.25rem,5vw,4rem)] md:mx-0 md:mt-20 md:grid md:grid-cols-2 md:gap-x-12 md:gap-y-12 md:overflow-visible md:px-0"
-        >
+        {/* Opiniones: 2×2 en desktop, una columna en móvil */}
+        <ul aria-label="Reseñas de huéspedes" className="mt-10 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-2 md:gap-6">
           {items.map((r) => (
-            <li key={r.id} className="w-[85%] shrink-0 snap-start border-t border-piedra pt-6 md:w-auto">
-              <figure>
-                <blockquote>
-                  <p className="text-17 leading-relaxed md:text-21 md:leading-snug">{r.text}</p>
+            <li key={r.id} className="card flex flex-col justify-between p-6 md:p-8">
+              <figure className="flex h-full flex-col">
+                <Stars value={r.rating} size={16} />
+                <blockquote className="mt-4 flex-1">
+                  <p className="leading-relaxed text-texto italic">“{r.text}”</p>
                 </blockquote>
-                <figcaption className="mt-5 text-17">
-                  <span className="font-semibold">{r.name}</span>
-                  {r.detail && <span className="text-coigue/75">, {r.detail}</span>}
+                <figcaption className="mt-6 flex items-center justify-between gap-4 border-t border-piedra/50 pt-5">
+                  <span>
+                    <span className="block text-17 font-semibold">{r.name}</span>
+                    {r.detail && <span className="block text-14 text-texto">{r.detail}</span>}
+                  </span>
+                  <Quote size={24} aria-hidden className="shrink-0 text-piedra" />
                 </figcaption>
               </figure>
             </li>
           ))}
         </ul>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:mt-16">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:mt-12">
           {site.airbnbUrl && (
-            <a href={site.airbnbUrl} target="_blank" rel="noopener noreferrer" className="link py-2 text-17">
+            <a href={site.airbnbUrl} target="_blank" rel="noopener noreferrer" className="link py-2 text-15">
               Ver todas en Airbnb<span className="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
           )}
