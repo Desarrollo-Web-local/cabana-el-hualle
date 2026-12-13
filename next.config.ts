@@ -2,8 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Las fotos ya se comprimen a WebP en el navegador antes de subirlas
-    unoptimized: true,
+    // Las fotos locales (/public/fotos) se optimizan con srcset según `sizes`.
+    // Las de Supabase se muestran con `unoptimized` (ya se comprimen en el navegador al subirlas).
+    formats: ["image/avif", "image/webp"],
+    qualities: [70, 75],
   },
 };
 

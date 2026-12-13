@@ -28,4 +28,13 @@ Landing + panel `/admin` · Next.js 16 (App Router) · Tailwind CSS 4 · Supabas
 - **Reseñas**: las enviadas desde el sitio llegan pendientes; apruébalas, ocúltalas o elimínalas.
 
 Los cambios se publican al instante (revalidación de `/`); además la página se regenera cada 5 minutos.
-Mientras no haya fotos se muestran marcadores sobrios en salvia claro.
+Mientras no haya fotos propias subidas desde /admin, se usan las de `public/fotos` (ver `lib/localMedia.ts`).
+
+## Fotos incluidas y logo
+
+- Los originales van en `fotos-origen/` (ignorada por git). `npm run fotos` los convierte a WebP
+  livianos en `public/fotos/` (bajo ~300 KB) y genera `public/logo.png`, `app/favicon.ico`,
+  `app/icon.png` y `app/apple-icon.png` a partir de `fotos-origen/Logo.jpg`.
+- Qué foto va en cada sección, sus pies y su encuadre se define en `lib/localMedia.ts`.
+- Esas fotos se muestran mientras una sección no tenga fotos propias en Supabase; al subir desde
+  `/admin`, las subidas reemplazan a las incluidas en esa sección.

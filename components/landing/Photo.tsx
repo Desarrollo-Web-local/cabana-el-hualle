@@ -1,47 +1,42 @@
 import Image from "next/image";
 import type { Media } from "@/lib/content";
-import { CabinHills } from "@/components/Icons";
 
-/** Foto desde Supabase o un marcador sereno mientras no haya imagen cargada */
+/**
+ * Foto (Supabase o local) que llena su contenedor.
+ * Las locales pasan por el optimizador de Next (srcset según `sizes`);
+ * las de Supabase ya llegan comprimidas a WebP desde el panel.
+ */
 export default function Photo({
   media,
   alt,
   className = "",
-  priority = false,
   sizes = "100vw",
-  dark = false,
-  bare = false,
+  hero = false,
+  imgClassName = "",
 }: {
   media?: Media;
   alt: string;
   className?: string;
-  priority?: boolean;
   sizes?: string;
-  dark?: boolean;
-  bare?: boolean;
+  /** Solo la portada: precarga con prioridad alta */
+  hero?: boolean;
+  imgClassName?: string;
 }) {
   if (!media) {
-    return (
-      <div
-        className={`relative flex items-center justify-center overflow-hidden ${
-          dark ? "bg-[#3a5640] text-niebla/40" : "bg-salvia-claro text-bosque/35"
-        } ${className}`}
-        role="img"
-        aria-label={alt}
-      >
-        {!bare && <CabinHills size={84} />}
-      </div>
-    );
+    return <div className={`relative overflow-hidden bg-piedra/30 ${className}`} role="img" aria-label={alt} />;
   }
+  const remote = /^https?:\/\//.test(media.url);
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div className={`relative overflow-hidden bg-piedra/30 ${className}`}>
       <Image
         src={media.url}
         alt={media.alt || media.caption || alt}
         fill
         sizes={sizes}
-        priority={priority}
-        className="object-cover"
+        unoptimized={remote}
+        {...(hero ? { preload: true, loading: "eager" as const, fetchPriority: "high" as const } : {})}
+        className={`object-cover ${imgClassName}`}
+        style={media.position ? { objectPosition: media.position } : undefined}
       />
     </div>
   );

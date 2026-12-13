@@ -1,4 +1,5 @@
 import { createPublicClient } from "@/lib/supabase/server";
+import { localMedia } from "@/lib/localMedia";
 import { CONTENT_DEFAULTS, type Content, type Media, type MediaSection, type Promo, type Review } from "@/lib/content";
 
 export type SiteData = {
@@ -11,6 +12,7 @@ export type SiteData = {
 const emptyMedia = (): Record<MediaSection, Media[]> => ({
   hero: [],
   espacios: [],
+  afuera: [],
   coilaco: [],
   liucura: [],
   entorno: [],
@@ -21,7 +23,13 @@ export async function getSiteData(): Promise<SiteData> {
   const supabase = createPublicClient();
   const content: Content = { ...CONTENT_DEFAULTS };
   const media = emptyMedia();
-  if (!supabase) return { content, media, promos: [], reviews: [] };
+  const withLocalFallback = () => {
+    for (const section of Object.keys(media) as MediaSection[]) {
+      if (media[section].length === 0) media[section] = localMedia(section);
+    }
+    return media;
+  };
+  if (!supabase) return { content, media: withLocalFallback(), promos: [], reviews: [] };
 
   const [contentRes, mediaRes, promosRes, reviewsRes] = await Promise.all([
     supabase.from("site_content").select("key, value"),
@@ -50,5 +58,5 @@ export async function getSiteData(): Promise<SiteData> {
     if (res.error) console.warn("[supabase]", res.error.message);
   }
 
-  return { content, media, promos, reviews: (reviewsRes.data ?? []) as Review[] };
+  return { content, media: withLocalFallback(), promos, reviews: (reviewsRes.data ?? []) as Review[] };
 }

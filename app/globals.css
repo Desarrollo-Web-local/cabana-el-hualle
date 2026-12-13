@@ -1,208 +1,369 @@
 @import "tailwindcss";
 
+/* =====================================================================
+   Cabaña El Hualle: "Donde se juntan dos ríos"
+   Paleta del sur lluvioso de la Araucanía. Contraste verificado:
+   - piedra sobre coigue 5.9:1, blanco sobre copihue 7.3:1
+   - rio sobre ceniza 5.3:1, roble sobre ceniza 4.9:1
+   - piedra sobre ceniza (2.1:1) y rio sobre coigue (2.3:1) NO sirven para texto:
+     solo líneas y trazos decorativos.
+   ===================================================================== */
 @theme {
-  --color-niebla: #f5f5f3;
-  --color-salvia: #70967b;
-  --color-bosque: #304a36;
-  --color-salvia-claro: #dde6df;
-  --color-carbon: #1c1c1a;
-  --color-miel: #b08a5e;
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-brand: var(--font-josefin), "Josefin Sans", "Montserrat", sans-serif;
-  --font-sans: var(--font-manrope), "Manrope", "Inter", system-ui, sans-serif;
+  --color-coigue: #1e2b25; /* verde bosque profundo y frío */
+  --color-ceniza: #ecebe6; /* fondo base, ceniza volcánica */
+  --color-piedra: #9fa79c; /* piedra de río: líneas, texto secundario sobre oscuro */
+  --color-rio: #3c6670; /* agua: trazos del mapa, links */
+  --color-roble: #8b5a3c; /* madera: detalles cálidos */
+  --color-copihue: #a3233a; /* SOLO el CTA de reserva, errores y el punto de la cabaña */
+  --color-hueso: #f6f5f1; /* blanco roto: secciones alternas a ceniza */
 
-  --radius-btn: 4px;
-  --ease-calma: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Alias de la paleta anterior: solo los usa el panel /admin */
+  --color-niebla: var(--color-ceniza);
+  --color-arena: #e3e0d8;
+  --color-salvia: var(--color-rio);
+  --color-salvia-claro: #dbe2e0;
+  --color-musgo: #4c5a52;
+  --color-bosque: var(--color-coigue);
+  --color-corteza: var(--color-coigue);
+  --color-miel: var(--color-roble);
+
+  --font-display: var(--font-young-serif), "Young Serif", Georgia, serif;
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+
+  /* Escala modular 1.25 */
+  --text-14: 0.875rem;
+  --text-17: 1.0625rem;
+  --text-21: 1.3125rem;
+  --text-27: 1.6875rem;
+  --text-33: 2.0625rem;
+  --text-42: 2.625rem;
+  --text-52: 3.25rem;
+  --text-66: 4.125rem;
+  --text-84: 5.25rem;
+
+  --radius-photo: 2px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    accent-color: var(--color-rio);
+    /* Al bloquear el scroll (lightbox, modales) la página no salta por la barra */
+    scrollbar-gutter: stable;
   }
   body {
-    background: var(--color-niebla);
-    color: var(--color-bosque);
+    background: var(--color-ceniza);
+    color: var(--color-coigue);
     font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.7;
-    font-weight: 400;
+    font-size: var(--text-17);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+  }
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-salvia-claro);
-    color: var(--color-bosque);
+    background: color-mix(in srgb, var(--color-rio) 25%, transparent);
   }
   :focus-visible {
-    outline: 1px solid var(--color-salvia);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-rio);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* En fondos oscuros el rio no llega a 3:1: el foco pasa a ceniza */
+  .on-dark :focus-visible {
+    outline-color: var(--color-ceniza);
+  }
+  /* Un modal claro abierto desde un fondo oscuro (footer) vuelve al foco rio */
+  .on-dark dialog.sheet :focus-visible {
+    outline-color: var(--color-rio);
+  }
+  a {
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+  [id] {
+    scroll-margin-top: 5rem;
   }
 }
 
-/* Textura de papel con grano muy suave */
-.paper-grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.19  0 0 0 0 0.29  0 0 0 0 0.21  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* ---------- Contenedor: grilla de 12 columnas, alineada a la izquierda ---------- */
+@utility wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
 }
 
-/* ---------- Tipografía utilitaria ---------- */
-@utility label {
-  font-family: var(--font-brand);
-  font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: 0.32em;
-  font-size: 0.72rem;
-  line-height: 1.6;
-}
-
-@utility display {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+/* ---------- Medida de lectura ---------- */
+@utility measure {
+  max-width: 65ch;
 }
 
 /* ---------- Botones ---------- */
-@utility btn {
+/* CTA principal: el único elemento redondeado y el único en copihue */
+@utility btn-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  border-radius: 4px;
-  padding: 0.95rem 1.75rem;
-  font-family: var(--font-brand);
-  font-weight: 400;
-  font-size: 0.74rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--color-copihue);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--text-17);
+  line-height: 1.2;
   transition:
-    background-color 380ms var(--ease-calma),
-    color 380ms var(--ease-calma),
-    border-color 380ms var(--ease-calma),
-    opacity 380ms var(--ease-calma);
-}
-
-@utility btn-primary {
-  background: var(--color-salvia);
-  color: var(--color-niebla);
-  border: 1px solid var(--color-salvia);
-  &:hover {
-    background: var(--color-bosque);
-    border-color: var(--color-bosque);
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #8a1d31;
+    }
+  }
+  &:active {
+    transform: scale(0.98);
   }
 }
 
-@utility btn-ghost {
-  background: transparent;
-  color: currentColor;
+/* Acción secundaria única ("Escribir por WhatsApp"): misma forma que el CTA, solo borde.
+   Toma el color del texto: coigue sobre claro, ceniza sobre oscuro */
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.6rem;
   border: 1px solid currentColor;
-  &:hover {
-    border-color: var(--color-miel);
-    color: var(--color-miel);
-  }
-}
-
-/* ---------- Fade-up lento ---------- */
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: var(--text-17);
+  line-height: 1.2;
   transition:
-    opacity 1200ms var(--ease-calma),
-    transform 1200ms var(--ease-calma);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+  }
+  &:active {
+    transform: scale(0.98);
+  }
 }
 
-/* ---------- Pincelada verde que se pinta de izquierda a derecha ---------- */
-.brush {
+/* Botón con borde (Reservar en el nav) */
+@utility btn-line {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-weight: 500;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Link de texto subrayado */
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  font-weight: 500;
+  transition: text-decoration-thickness 150ms ease;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+/* ---------- Tarjeta: SOLO buscador de fechas y habitaciones ---------- */
+@utility card {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px rgb(30 43 37 / 0.06),
+    0 12px 32px -12px rgb(30 43 37 / 0.18);
+}
+
+/* Fila con scroll horizontal sin barra visible (barra de confianza, carruseles móviles) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Textura de tejuelas: SOLO en el CTA final (trazo ceniza al 5% sobre coigue) ---------- */
+@utility tejuelas {
   position: relative;
-  display: inline-block;
   isolation: isolate;
-  white-space: nowrap;
-}
-.brush > svg {
-  position: absolute;
-  z-index: -1;
-  left: -5%;
-  bottom: 0.04em;
-  width: 110%;
-  height: 0.72em;
-  color: var(--color-salvia);
-  opacity: 0.38;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 1600ms var(--ease-calma) 350ms;
-}
-.brush.brush-lg > svg {
-  height: 0.78em;
-  opacity: 0.3;
-}
-.brush.is-visible > svg {
-  clip-path: inset(0 0 0 0);
-}
-
-/* ---------- Línea de scroll en el hero ---------- */
-@keyframes scroll-line {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  45% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  55% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.05;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23ecebe6' stroke-width='1.4'%3E%3Cpath d='M0 0a16 16 0 0 0 32 0M-16 16a16 16 0 0 0 32 0M16 16a16 16 0 0 0 32 0M0 32a16 16 0 0 0 32 0'/%3E%3Cpath d='M0 0v16M32 0v16M16 16v16'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 32px 32px;
   }
 }
-.scroll-line {
-  animation: scroll-line 2.8s var(--ease-calma) infinite;
+
+/* ---------- Hero: la única animación automática ---------- */
+@keyframes hero-photo {
+  from {
+    transform: scale(1.06);
+  }
+}
+@keyframes hero-text {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+.hero-photo {
+  animation: hero-photo 1600ms var(--ease-out) both;
+}
+.hero-text {
+  animation: hero-text 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 200ms);
 }
 
-/* ---------- Mapa en escala de grises ---------- */
-.map-gray {
-  filter: grayscale(1) contrast(0.9) brightness(0.95);
-  transition: filter 400ms var(--ease-calma);
+/* ---------- Ríos que se dibujan al entrar en pantalla ---------- */
+/* Los trazos usan pathLength="1": el largo real no importa */
+.js .river-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
-.map-gray:hover {
-  filter: grayscale(0.4);
+/* Rótulos del mapa: tamaño en unidades del SVG compensado según el ancho del mapa (~14-15 px reales) */
+.map-label {
+  font-size: 24px;
+}
+@media (min-width: 768px) {
+  .map-label {
+    font-size: 15px;
+  }
+}
+.js .is-drawn .river-path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1800ms var(--ease-in-out);
+  transition-delay: var(--delay, 0ms);
+}
+.js .river-fade {
+  opacity: 0;
+}
+.js .is-drawn .river-fade {
+  opacity: 1;
+  transition: opacity 500ms ease;
+  transition-delay: var(--delay, 1400ms);
 }
 
-/* ---------- Modal ---------- */
-dialog::backdrop {
-  background: rgb(28 28 26 / 0.45);
+/* ---------- Lightbox (responde a la acción del usuario) ---------- */
+dialog.lightbox::backdrop {
+  background: rgb(18 26 22 / 0.92);
+}
+dialog.lightbox[open] {
+  animation: lightbox-in 240ms var(--ease-out);
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+dialog.sheet::backdrop {
+  background: rgb(18 26 22 / 0.55);
 }
 
+/* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal,
-  .brush > svg {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    clip-path: none;
-  }
-  .brush > svg {
-    opacity: 0.42;
-  }
-  .scroll-line {
+  .hero-photo,
+  .hero-text,
+  dialog.lightbox[open] {
     animation: none;
   }
+  .js .river-path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    transition: none !important;
+  }
+  .js .river-fade {
+    opacity: 1;
+    transition: none !important;
+  }
+}
+
+/* =====================================================================
+   Utilidades heredadas: solo para el panel /admin (no usar en la landing)
+   ===================================================================== */
+@utility label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 2px;
+  padding: 0.7rem 1.25rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: background-color 200ms ease;
+}
+@utility btn-primary {
+  background: var(--color-rio);
+  color: #fff;
+  &:hover {
+    background: var(--color-coigue);
+  }
+}
+@utility btn-ghost {
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 }
