@@ -13,7 +13,8 @@ type LocalPhoto = {
 
 const LOCAL: Record<MediaSection, LocalPhoto[]> = {
   hero: [
-    { file: "portada-cabana", width: 1200, height: 893, caption: "La cabaña entre robles", alt: "Cabaña de madera oscura entre robles altos, de día", position: "50% 60%" },
+    // Encuadre hacia la derecha: en pantallas angostas la cabaña queda a la vista y el texto sobre el bosque
+    { file: "portada-bosque", width: 1672, height: 941, caption: "La cabaña entre los árboles", alt: "Cabaña de madera negra con ventanas de marco claro entre troncos altos de bosque nativo, en un día de sol", position: "68% 50%" },
   ],
   // Orden del recorrido: entrar al living, cocina, estufa, dormitorios, baño, terraza
   espacios: [

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import { IconWhatsapp } from "@/components/Icons";
 import { SITE, whatsappUrl } from "@/lib/site";
@@ -72,7 +72,7 @@ export default function Nav({ whatsapp, hostName }: { whatsapp: string; hostName
       className={`group/nav fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow,color] duration-300 ease-out motion-reduce:transition-none ${
         solid
           ? "border-piedra/40 bg-ceniza/95 text-coigue shadow-sm backdrop-blur-md"
-          : "on-dark border-transparent bg-transparent text-ceniza"
+          : "on-dark border-ceniza/20 bg-transparent text-ceniza"
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between gap-6 md:h-20">
@@ -103,11 +103,16 @@ export default function Nav({ whatsapp, hostName }: { whatsapp: string; hostName
             href={reserveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${solid ? "btn-forest" : "btn-glass !min-h-11 !px-5 !py-2.5 backdrop-blur-sm"} hidden sm:inline-flex`}
+            className={`hidden sm:inline-flex ${
+              solid
+                ? "btn-forest"
+                : "min-h-11 items-center gap-2 rounded-lg bg-ceniza px-5 py-2.5 text-15 font-semibold text-coigue shadow-[0_6px_20px_-8px_rgb(8_34_23/0.5)] transition-[background-color,transform] duration-200 ease-out hover:bg-white active:scale-[0.97]"
+            }`}
           >
             <IconWhatsapp size={18} />
-            Reservar por WhatsApp
-            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            Reservar
+            <span className="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
+            <ArrowUpRight size={17} aria-hidden />
           </a>
           <button
             ref={toggleRef}

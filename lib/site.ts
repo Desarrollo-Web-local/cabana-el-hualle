@@ -111,11 +111,18 @@ export const TRUST_ITEMS = [
 export const COPY = {
   hero: {
     // El último tramo se oculta en pantallas angostas
-    badge: ["Pichare", "Pucón", "Región de la Araucanía"],
-    title: "Cabaña El Hualle",
-    lead: "Una casa de madera entre árboles nativos.",
-    primary: "Consultar fechas",
-    secondary: "Ver la casa",
+    badge: ["Pichare", "Pucón", "Araucanía"],
+    // Título en dos líneas: la segunda va en cursiva
+    title: ["Tu refugio", "entre los árboles."],
+    tagline: "Desconecta del ruido. Reconecta con la naturaleza.",
+    lead: "Descubre Cabaña El Hualle, un espacio para disfrutar la tranquilidad y la belleza del entorno natural de Pucón.",
+    primary: "Consultar disponibilidad",
+    secondary: "Explorar cabaña",
+    features: [
+      { icon: "tree", title: "Naturaleza", detail: "Entorno único" },
+      { icon: "pin", title: "Pichare", detail: "Ubicación privilegiada" },
+      { icon: "home", title: "El Hualle", detail: "Tu refugio" },
+    ],
   },
   booking: {
     eyebrow: "Reserva directa",

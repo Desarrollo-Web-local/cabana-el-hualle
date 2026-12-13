@@ -28,6 +28,7 @@
   --color-roble-oscuro: #713707; /* hover del CTA */
   --color-durazno: #ffdbc7; /* fondo de avisos y detalles cálidos */
   --color-liquen: #b0cdbb; /* texto secundario sobre oscuro */
+  --color-cobre: #d9a074; /* cobre claro: íconos y acentos sobre fondo oscuro (portada) */
   --color-rio: #3c6670; /* agua: trazos del mapa, foco */
   --color-copihue: #ba1a1a; /* SOLO errores */
 
@@ -428,6 +429,23 @@
 .scroll-cue {
   animation: scroll-cue 2400ms var(--ease-in-out) infinite;
 }
+/* Rueda del mouse: baja y se desvanece, como un gesto de scroll */
+@keyframes scroll-wheel {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -2px, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+.scroll-wheel {
+  animation: scroll-wheel 1800ms var(--ease-out) infinite;
+}
 
 /* ---------- Aparición al hacer scroll (components/landing/Reveal.tsx) ---------- */
 /* Solo se oculta con JS; una vez visible no vuelve a animar. --i escalona elementos hermanos */
@@ -527,6 +545,7 @@ dialog.sheet::backdrop {
   .hero-photo,
   .hero-text,
   .scroll-cue,
+  .scroll-wheel,
   dialog.lightbox[open] {
     animation: none;
   }
