@@ -21,10 +21,12 @@ type Job = {
 
 const SECTION_HINTS: Record<MediaSection, string> = {
   hero: "Se usa la primera foto. Ideal horizontal, la cabaña entre los robles.",
-  espacios: "Galería: se agrupan de a tres (una grande y dos chicas). El pie de foto se muestra en mayúsculas.",
+  espacios:
+    "Recorrido por la casa, en el orden de la lista: living, cocina, estufa, cocina-living, tres dormitorios, baño y terraza. El pie de foto se muestra bajo cada imagen.",
+  afuera: "Tres fotos en fila: quincho, juegos y la cabaña de noche. La tercera se muestra más grande.",
   coilaco: "Se usa la primera foto, vertical.",
   liucura: "Se usa la primera foto, vertical.",
-  entorno: "Se usa la primera foto, panorámica de bosque y volcán.",
+  entorno: "Se usa la primera foto, a todo el ancho bajo Los ríos. Ideal horizontal.",
   anfitrion: "Se usa la primera foto, se recorta en círculo.",
 };
 
@@ -85,6 +87,8 @@ export default function PhotosManager({ initial }: { initial: Media[] }) {
             sort_order: order++,
             original_size: result.originalSize,
             compressed_size: result.compressedSize,
+            width: result.width || null,
+            height: result.height || null,
           })
           .select()
           .single();
@@ -211,7 +215,7 @@ export default function PhotosManager({ initial }: { initial: Media[] }) {
         return (
           <Card key={s.id} title={`${s.label} (${items.length})`}>
             {items.length === 0 ? (
-              <p className="text-bosque/60">Sin fotos. Se muestra un marcador sereno en su lugar.</p>
+              <p className="text-bosque/70">Sin fotos propias: el sitio muestra las fotos incluidas por defecto. Al subir la primera, reemplaza a esas en esta sección.</p>
             ) : (
               <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((m, i) => (

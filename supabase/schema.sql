@@ -140,6 +140,15 @@ drop policy if exists "media_admin_write" on public.media;
 create policy "media_admin_write" on public.media
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
+-- Dimensiones para que la galería respete la orientación de cada foto
+alter table public.media add column if not exists width int;
+alter table public.media add column if not exists height int;
+
+-- Sección "afuera" (quincho, juegos, la cabaña de noche), separada del recorrido interior
+alter table public.media drop constraint if exists media_section_check;
+alter table public.media add constraint media_section_check
+  check (section in ('hero','espacios','afuera','coilaco','liucura','entorno','anfitrion'));
+
 create index if not exists media_section_order_idx on public.media (section, sort_order);
 create index if not exists reviews_approved_idx on public.reviews (approved, created_at desc);
 
