@@ -9,8 +9,9 @@ export const SITE = {
   region: "Araucanía",
   country: "CL",
 
-  // TODO: confirmar. Dominio definitivo (se usa para Open Graph y JSON-LD)
-  url: "https://cabanaelhualle.cl",
+  // TODO: confirmar. Dominio provisorio de Vercel (Open Graph y JSON-LD);
+  // cambiar a https://cabanaelhualle.cl cuando el dominio esté conectado.
+  url: "https://cabana-el-hualle-pucon.vercel.app",
   // TODO: confirmar. Dirección o referencia del camino (hoy solo localidad)
   streetAddress: "",
   // TODO: confirmar. Coordenadas reales de la cabaña (null = no se publican)
