@@ -80,8 +80,8 @@ export default function Nav({ whatsapp, hostName }: { whatsapp: string; hostName
           <Logo size={44} priority alt="" className="transition-transform duration-300 group-hover:rotate-6" />
           {/* Móvil: marca en dos líneas. Desde md: el nombre completo de siempre */}
           <span className="leading-none md:hidden">
-            <span className="block font-display text-21 font-semibold tracking-[0.12em] uppercase">El Hualle</span>
-            <span className="mt-1 block text-[10px] font-semibold tracking-[0.22em] uppercase opacity-80">Cabaña · Pucón</span>
+            <span className="block font-display text-22 font-normal tracking-[0.05em] uppercase">El Hualle</span>
+            <span className="mt-1.5 block text-[10px] font-medium tracking-[0.28em] uppercase opacity-85">Cabaña · Pucón</span>
           </span>
           <span className="hidden font-display text-22 leading-none font-semibold tracking-tight md:inline">{SITE.name}</span>
         </a>
@@ -122,8 +122,10 @@ export default function Nav({ whatsapp, hostName }: { whatsapp: string; hostName
           <button
             ref={toggleRef}
             type="button"
-            className={`-mr-2 grid size-11 place-items-center lg:hidden max-md:mr-0 max-md:rounded-lg max-md:border max-md:transition-[background-color,border-color] max-md:duration-300 max-md:motion-reduce:transition-none ${
-              solid ? "max-md:border-piedra/70 max-md:bg-white" : "max-md:border-ceniza/40 max-md:bg-transparent"
+            className={`-mr-2 grid size-11 place-items-center lg:hidden max-md:mr-0 max-md:w-12 max-md:rounded-xl max-md:border max-md:transition-[background-color,border-color] max-md:duration-300 max-md:motion-reduce:transition-none ${
+              solid
+                ? "max-md:border-piedra/70 max-md:bg-white"
+                : "max-md:border-ceniza/35 max-md:bg-coigue/35 max-md:shadow-[inset_0_1px_0_rgb(252_249_243/0.12)] max-md:backdrop-blur-md"
             }`}
             aria-expanded={open}
             aria-controls="menu-movil"

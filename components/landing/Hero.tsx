@@ -18,7 +18,7 @@ export default function Hero({ media }: { media?: Media }) {
   return (
     <section
       id="inicio"
-      className="on-dark relative isolate flex min-h-svh items-end overflow-hidden bg-coigue pt-28 pb-16 text-ceniza max-md:pb-28 md:pb-24"
+      className="on-dark relative isolate flex min-h-svh items-end overflow-hidden bg-coigue pt-28 pb-16 text-ceniza max-md:items-start max-md:pt-[max(7rem,27svh)] max-md:pb-28 md:pb-24"
     >
       {/* Capa externa: parallax ligado al scroll. Capa interna: zoom de entrada */}
       <div className="hero-parallax absolute inset-0 -z-10">
@@ -26,21 +26,26 @@ export default function Hero({ media }: { media?: Media }) {
           <Photo media={media} alt="Cabaña de madera entre los árboles" className="h-full w-full" sizes="100vw" hero />
         </div>
       </div>
-      {/* Degradados: oscuro a la izquierda (detrás del texto), abajo y arriba (barra). La derecha queda luminosa.
-          En móvil el texto ocupa todo el ancho, así que el velo inferior es más alto y denso */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-coigue/85 via-coigue/45 to-coigue/0 md:via-coigue/35 md:via-45%" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-coigue/90 via-coigue/45 to-coigue/10 md:from-coigue/70 md:via-coigue/10 md:to-coigue/0" />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-coigue/60 to-coigue/0" />
-      {/* Solo móvil: velo inferior profundo y escalonado bajo el título, los botones y la señal de scroll */}
+      {/* Degradados: oscuro a la izquierda (detrás del texto), abajo y arriba (barra). La derecha queda luminosa */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-coigue/85 via-coigue/45 to-coigue/0 max-md:from-coigue/55 max-md:via-coigue/15 md:via-coigue/35 md:via-45%" />
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-[78%] bg-[linear-gradient(to_top,rgb(8_34_23/0.96)_0%,rgb(8_34_23/0.82)_28%,rgb(8_34_23/0.45)_60%,rgb(8_34_23/0)_100%)] md:hidden"
+        className="absolute inset-0 -z-10 hidden bg-gradient-to-t from-coigue/70 via-coigue/10 to-coigue/0 md:block"
       />
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-coigue/60 to-coigue/0" />
+      {/* Solo móvil: sombra suave detrás del bloque de texto (media altura, a la izquierda), sin tapar la cabaña,
+          y un velo bajo solo para la señal de scroll */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[radial-gradient(130%_46%_at_0%_48%,rgb(8_34_23/0.62)_0%,rgb(8_34_23/0.3)_55%,rgb(8_34_23/0)_100%)] md:hidden"
+      />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-coigue/75 to-coigue/0 md:hidden" />
 
       <div className="wrap w-full">
-        <div className="max-w-2xl">
+        {/* En móvil, sombra de texto tenue: refuerza el contraste donde el degradado se aclara */}
+        <div className="max-w-2xl max-md:[text-shadow:0_1px_14px_rgb(8_34_23/0.45)]">
           <p
-            className="hero-text inline-flex items-center gap-2 rounded-full border border-ceniza/45 bg-coigue/25 px-4 py-2 text-12 font-bold tracking-[0.14em] uppercase backdrop-blur-sm max-md:gap-1.5 max-md:px-3.5 max-md:text-[11px] max-md:tracking-[0.12em]"
+            className="hero-text inline-flex items-center gap-2 rounded-full border border-ceniza/45 bg-coigue/25 px-4 py-2 text-12 font-bold tracking-[0.14em] uppercase backdrop-blur-sm max-md:gap-2 max-md:border-ceniza/55 max-md:bg-coigue/35 max-md:px-3.5 max-md:text-[11px] max-md:font-medium max-md:tracking-[0.1em]"
             style={step(0)}
           >
             <MapPin size={16} aria-hidden className="shrink-0 text-cobre" />
@@ -48,14 +53,14 @@ export default function Hero({ media }: { media?: Media }) {
           </p>
 
           <h1
-            className="hero-text mt-6 text-[clamp(3rem,1.6rem+5.2vw,6rem)] leading-[0.98] font-normal tracking-[-0.005em]"
+            className="hero-text mt-6 text-[clamp(3rem,1.6rem+5.2vw,6rem)] leading-[0.98] max-md:text-[clamp(2.5rem,12.2vw,3.25rem)] font-normal tracking-[-0.005em]"
             style={step(1)}
           >
             <span className="block">{hero.title[0]}</span>
             <span className="block font-light italic">{hero.title[1]}</span>
           </h1>
 
-          <p className="hero-text mt-5 font-display text-21 leading-snug font-light italic md:text-27" style={step(2)}>
+          <p className="hero-text mt-5 font-display text-21 leading-snug font-light italic max-md:max-w-[17rem] md:text-27" style={step(2)}>
             {hero.tagline}
           </p>
           <span aria-hidden className="hero-text mt-6 block h-px w-16 bg-ceniza/60" style={step(2)} />
@@ -63,12 +68,16 @@ export default function Hero({ media }: { media?: Media }) {
             {hero.lead}
           </p>
 
-          <div className="hero-text mt-8 flex flex-col gap-3 md:flex-row md:items-center md:gap-4" style={step(4)}>
-            <ScrollToBooking className="btn-cta px-8 py-4">
+          {/* Móvil: botones apilados con un ancho común (no a todo el ancho), alineados a la izquierda */}
+          <div className="hero-text mt-8 flex flex-col gap-3 max-md:mt-7 max-md:items-start md:flex-row md:items-center md:gap-4" style={step(4)}>
+            <ScrollToBooking className="btn-cta px-8 py-4 max-md:w-[min(100%,16.5rem)] max-md:rounded-lg max-md:px-6">
               {hero.primary}
               <ArrowUpRight size={18} aria-hidden />
             </ScrollToBooking>
-            <a href="#la-casa" className="btn-glass !bg-transparent px-8 py-4 !border-ceniza/70 hover:!bg-ceniza/10">
+            <a
+              href="#la-casa"
+              className="btn-glass !bg-transparent px-8 py-4 !border-ceniza/70 hover:!bg-ceniza/10 max-md:w-[min(100%,16.5rem)] max-md:rounded-lg max-md:!bg-coigue/20 max-md:px-6"
+            >
               {hero.secondary}
               <ArrowDown size={18} aria-hidden />
             </a>
