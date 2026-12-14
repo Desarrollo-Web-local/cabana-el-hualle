@@ -78,7 +78,12 @@ export default function Nav({ whatsapp, hostName }: { whatsapp: string; hostName
       <div className="wrap flex h-16 items-center justify-between gap-6 md:h-20">
         <a href="#inicio" className="group -m-1 flex items-center gap-3 p-1" aria-label={`${SITE.name}, ir al inicio`}>
           <Logo size={44} priority alt="" className="transition-transform duration-300 group-hover:rotate-6" />
-          <span className="font-display text-21 leading-none font-semibold tracking-tight md:text-22">{SITE.name}</span>
+          {/* Móvil: marca en dos líneas. Desde md: el nombre completo de siempre */}
+          <span className="leading-none md:hidden">
+            <span className="block font-display text-21 font-semibold tracking-[0.12em] uppercase">El Hualle</span>
+            <span className="mt-1 block text-[10px] font-semibold tracking-[0.22em] uppercase opacity-80">Cabaña · Pucón</span>
+          </span>
+          <span className="hidden font-display text-22 leading-none font-semibold tracking-tight md:inline">{SITE.name}</span>
         </a>
 
         <nav aria-label="Principal" className="hidden lg:block">
@@ -103,7 +108,7 @@ export default function Nav({ whatsapp, hostName }: { whatsapp: string; hostName
             href={reserveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`hidden sm:inline-flex ${
+            className={`hidden md:inline-flex ${
               solid
                 ? "btn-forest"
                 : "min-h-11 items-center gap-2 rounded-lg bg-ceniza px-5 py-2.5 text-15 font-semibold text-coigue shadow-[0_6px_20px_-8px_rgb(8_34_23/0.5)] transition-[background-color,transform] duration-200 ease-out hover:bg-white active:scale-[0.97]"
@@ -117,7 +122,9 @@ export default function Nav({ whatsapp, hostName }: { whatsapp: string; hostName
           <button
             ref={toggleRef}
             type="button"
-            className="-mr-2 grid size-11 place-items-center lg:hidden"
+            className={`-mr-2 grid size-11 place-items-center lg:hidden max-md:mr-0 max-md:rounded-lg max-md:border max-md:transition-[background-color,border-color] max-md:duration-300 max-md:motion-reduce:transition-none ${
+              solid ? "max-md:border-piedra/70 max-md:bg-white" : "max-md:border-ceniza/40 max-md:bg-transparent"
+            }`}
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}

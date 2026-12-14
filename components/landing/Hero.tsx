@@ -18,7 +18,7 @@ export default function Hero({ media }: { media?: Media }) {
   return (
     <section
       id="inicio"
-      className="on-dark relative isolate flex min-h-svh items-end overflow-hidden bg-coigue pt-28 pb-16 text-ceniza md:pb-24"
+      className="on-dark relative isolate flex min-h-svh items-end overflow-hidden bg-coigue pt-28 pb-16 text-ceniza max-md:pb-28 md:pb-24"
     >
       {/* Capa externa: parallax ligado al scroll. Capa interna: zoom de entrada */}
       <div className="hero-parallax absolute inset-0 -z-10">
@@ -31,18 +31,20 @@ export default function Hero({ media }: { media?: Media }) {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-coigue/85 via-coigue/45 to-coigue/0 md:via-coigue/35 md:via-45%" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-coigue/90 via-coigue/45 to-coigue/10 md:from-coigue/70 md:via-coigue/10 md:to-coigue/0" />
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-coigue/60 to-coigue/0" />
+      {/* Solo móvil: velo inferior profundo y escalonado bajo el título, los botones y la señal de scroll */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 -z-10 h-[78%] bg-[linear-gradient(to_top,rgb(8_34_23/0.96)_0%,rgb(8_34_23/0.82)_28%,rgb(8_34_23/0.45)_60%,rgb(8_34_23/0)_100%)] md:hidden"
+      />
 
       <div className="wrap w-full">
         <div className="max-w-2xl">
           <p
-            className="hero-text inline-flex items-center gap-2 rounded-full border border-ceniza/45 bg-coigue/25 px-4 py-2 text-12 font-bold tracking-[0.14em] uppercase backdrop-blur-sm"
+            className="hero-text inline-flex items-center gap-2 rounded-full border border-ceniza/45 bg-coigue/25 px-4 py-2 text-12 font-bold tracking-[0.14em] uppercase backdrop-blur-sm max-md:gap-1.5 max-md:px-3.5 max-md:text-[11px] max-md:tracking-[0.12em]"
             style={step(0)}
           >
-            <MapPin size={16} aria-hidden className="text-cobre" />
-            <span>
-              {hero.badge.slice(0, -1).join(" · ")}
-              <span className="hidden sm:inline"> · {hero.badge[hero.badge.length - 1]}</span>
-            </span>
+            <MapPin size={16} aria-hidden className="shrink-0 text-cobre" />
+            <span>{hero.badge.join(" · ")}</span>
           </p>
 
           <h1
@@ -57,11 +59,11 @@ export default function Hero({ media }: { media?: Media }) {
             {hero.tagline}
           </p>
           <span aria-hidden className="hero-text mt-6 block h-px w-16 bg-ceniza/60" style={step(2)} />
-          <p className="hero-text mt-6 max-w-lg text-17 leading-relaxed text-ceniza/90 md:text-18" style={step(3)}>
+          <p className="hero-text mt-6 hidden max-w-lg text-17 leading-relaxed text-ceniza/90 md:block md:text-18" style={step(3)}>
             {hero.lead}
           </p>
 
-          <div className="hero-text mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style={step(4)}>
+          <div className="hero-text mt-8 flex flex-col gap-3 md:flex-row md:items-center md:gap-4" style={step(4)}>
             <ScrollToBooking className="btn-cta px-8 py-4">
               {hero.primary}
               <ArrowUpRight size={18} aria-hidden />
@@ -75,7 +77,7 @@ export default function Hero({ media }: { media?: Media }) {
           {/* Tres destacados con íconos cobre y divisores */}
           <ul
             aria-label="Destacados"
-            className="hero-text mt-10 hidden items-center divide-x divide-ceniza/35 sm:flex"
+            className="hero-text mt-10 hidden items-center divide-x divide-ceniza/35 md:flex"
             style={step(5)}
           >
             {hero.features.map((f) => {
@@ -94,11 +96,11 @@ export default function Hero({ media }: { media?: Media }) {
         </div>
       </div>
 
-      {/* Señal de scroll: mouse con rueda + flecha. Solo en pantallas anchas y con altura suficiente */}
+      {/* Señal de scroll: mouse con rueda + flecha. En móvil siempre (salvo pantallas muy bajas); desde md, con altura suficiente */}
       <a
         href="#la-casa"
         aria-label="Bajar a La casa"
-        className="hero-text absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-ceniza/80 transition-colors hover:text-ceniza md:[@media(min-height:720px)]:flex"
+        className="hero-text absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-ceniza/80 transition-colors hover:text-ceniza max-md:flex max-md:[@media(max-height:560px)]:hidden md:[@media(min-height:720px)]:flex"
         style={step(6)}
       >
         <span aria-hidden className="flex h-10 w-6 justify-center rounded-full border-2 border-current pt-2">
