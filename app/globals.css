@@ -355,6 +355,19 @@
   box-shadow: var(--shadow-bosque);
 }
 
+/* Marco fino de foto (collage de "La casa"): paspartú blanco, filete cálido y sombra muy leve */
+@utility photo-frame {
+  padding: 5px;
+  background: #fff;
+  border: 1px solid rgb(142 78 30 / 0.16);
+  border-radius: var(--radius-photo);
+  box-shadow: 0 1px 2px rgb(8 34 23 / 0.05), 0 10px 24px -14px rgb(30 56 43 / 0.28);
+}
+/* Foto dentro del marco: radio interior concéntrico */
+@utility photo-frame-inner {
+  border-radius: calc(var(--radius-photo) - 4px);
+}
+
 /* Etiqueta pequeña (capacidad, distancias) */
 @utility chip {
   display: inline-flex;
@@ -501,9 +514,15 @@
 .map-label {
   font-size: 28px;
 }
+.map-label-sm {
+  font-size: 19px;
+}
 @media (min-width: 768px) {
   .map-label {
     font-size: 16px;
+  }
+  .map-label-sm {
+    font-size: 11px;
   }
 }
 .js .is-drawn .river-path {

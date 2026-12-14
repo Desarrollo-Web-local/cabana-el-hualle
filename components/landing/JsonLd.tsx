@@ -14,7 +14,7 @@ export default function JsonLd({ site }: { site: Site }) {
     "@type": "LodgingBusiness",
     name: SITE.name,
     description:
-      "Cabaña de madera entre bosque nativo en Pichare, Pucón, a 100 metros del río Liucura. Para 5 personas, con estufa a leña, quincho y llegada autónoma.",
+      "Cabaña de madera entre bosque nativo en Pichares, Pucón, a 100 metros del río Liucura. Para 5 personas, con estufa a leña, quincho y llegada autónoma.",
     url: SITE.url,
     image: [`${SITE.url}/opengraph-image.jpg`, `${SITE.url}/fotos/portada-bosque.webp`],
     telephone: `+${site.whatsapp.replace(/\D/g, "")}`,

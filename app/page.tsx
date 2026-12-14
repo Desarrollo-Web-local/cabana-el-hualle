@@ -60,11 +60,7 @@ export default async function Home() {
           <Services />
           <Rooms site={site} />
           <Rivers />
-          <Location
-            mapsUrl={site.mapsUrl}
-            closing={media.entorno[0]}
-            closingIndex={media.entorno[0] ? indexOf(media.entorno[0]) : undefined}
-          />
+          <Location mapsUrl={site.mapsUrl} />
           <Hosts site={site} photo={media.anfitrion[0]} />
           <Reviews site={site} reviews={reviews} />
           <Practical site={site} />

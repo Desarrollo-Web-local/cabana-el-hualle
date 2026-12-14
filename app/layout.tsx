@@ -19,9 +19,9 @@ const hanken = Hanken_Grotesk({
   display: "swap",
 });
 
-const title = "Cabaña El Hualle, Pichare, Pucón";
+const title = "Cabaña El Hualle, Pichares, Pucón";
 const description =
-  "Casa de madera entre robles en Pichare, Pucón, donde se encuentran los ríos Coilaco y Liucura. Para 5 personas, con quincho, acceso al río y llegada autónoma.";
+  "Casa de madera entre robles en Pichares, Pucón, donde se encuentran los ríos Coilaco y Liucura. Para 5 personas, con quincho, acceso al río y llegada autónoma.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

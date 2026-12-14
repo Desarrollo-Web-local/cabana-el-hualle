@@ -4,7 +4,7 @@
 
 export const SITE = {
   name: "Cabaña El Hualle",
-  locality: "Pichare, Pucón",
+  locality: "Pichares, Pucón",
   city: "Pucón",
   region: "Araucanía",
   country: "CL",
@@ -12,20 +12,19 @@ export const SITE = {
   // TODO: confirmar. Dominio provisorio de Vercel (Open Graph y JSON-LD);
   // cambiar a https://cabanaelhualle.cl cuando el dominio esté conectado.
   url: "https://cabana-el-hualle-pucon.vercel.app",
-  // TODO: confirmar. Dirección o referencia del camino (hoy solo localidad)
-  streetAddress: "",
-  // TODO: confirmar. Coordenadas exactas de la cabaña. Pega aquí los valores de Google Maps
-  // (clic derecho sobre el punto > copiar coordenadas), por ejemplo: { lat: -39.2401, lng: -71.8123 }.
-  // Mientras sea null, el mapa de "Ubicación y entorno" muestra el sector Pichare y no se publican en JSON-LD.
-  geo: null as { lat: number; lng: number } | null,
+  // TODO: confirmar. Referencia del camino o número (hoy solo el sector)
+  streetAddress: "Sector Pichares",
+  // Pin de la cabaña en el sector Pichares, tomado del enlace de Google Maps (mapsUrl).
+  // Se usan en el mapa de "Ubicación y entorno" y en el JSON-LD (GeoCoordinates).
+  geo: { lat: -39.259462, lng: -71.785896 } as { lat: number; lng: number } | null,
 
   // ---------- Contacto (editable en /admin) ----------
   // TODO: confirmar. Número real de WhatsApp (solo dígitos, con código de país). PLACEHOLDER
   whatsapp: "56900000000",
   // TODO: confirmar. Usuario real de Instagram
   instagram: "cabana_huallepucon",
-  // TODO: confirmar. Enlace exacto de Google Maps a la cabaña (hoy es una búsqueda genérica)
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Pichare%2C+Puc%C3%B3n%2C+Chile",
+  // Enlace exacto de Google Maps al pin de la cabaña (sector Pichares)
+  mapsUrl: "https://maps.app.goo.gl/HoCYckzrbdhv3cQg9",
   // TODO: confirmar. Enlace del aviso en Airbnb (vacío = no se muestran los links a Airbnb)
   airbnbUrl: "",
   email: "",
@@ -111,7 +110,7 @@ export const TRUST_ITEMS = [
 export const COPY = {
   hero: {
     // El último tramo se oculta en pantallas angostas
-    badge: ["Pichare", "Pucón", "Araucanía"],
+    badge: ["Pichares", "Pucón", "Araucanía"],
     // Título en dos líneas: la segunda va en cursiva
     title: ["Tu refugio", "entre los árboles."],
     tagline: "Desconecta del ruido. Reconecta con la naturaleza.",
@@ -120,7 +119,7 @@ export const COPY = {
     secondary: "Explorar cabaña",
     features: [
       { icon: "tree", title: "Naturaleza", detail: "Entorno único" },
-      { icon: "pin", title: "Pichare", detail: "Ubicación privilegiada" },
+      { icon: "pin", title: "Pichares", detail: "Ubicación privilegiada" },
       { icon: "home", title: "El Hualle", detail: "Tu refugio" },
     ],
   },
@@ -158,10 +157,10 @@ export const COPY = {
     title: "Ubicación y entorno",
     // TODO: confirmar distancias
     paragraphs: [
-      "La cabaña está en el sector Pichare, a las afueras de Pucón, por un camino rural tranquilo rodeado de bosque nativo.",
+      "La cabaña está en el sector Pichares, a las afueras de Pucón, por un camino rural tranquilo rodeado de bosque nativo.",
       "Un entorno para pescar con mosca, caminar bajo robles, coigües y canelos, y volver en la tarde a encender la estufa.",
     ],
-    mapTitle: "Sector Pichare, Pucón",
+    mapTitle: "Sector Pichares, Pucón",
   },
   rivers: {
     eyebrow: "Dos ríos a pasos",
@@ -197,8 +196,8 @@ export const COPY = {
     lead: "Reserva tus fechas en Cabaña El Hualle: una casa de madera entre ríos y bosque nativo te espera.",
   },
   footer: {
-    about: "Casa de madera entre bosque nativo en Pichare, donde se juntan los ríos Coilaco y Liucura. Calidez de leña y descanso a orillas del río.",
-    address: "Pichare, Pucón, Región de la Araucanía, Chile",
+    about: "Casa de madera entre bosque nativo en Pichares, donde se juntan los ríos Coilaco y Liucura. Calidez de leña y descanso a orillas del río.",
+    address: "Pichares, Pucón, Región de la Araucanía, Chile",
   },
 } as const;
 
@@ -401,9 +400,9 @@ export const BOOKING_ARRIVAL_ID = "reservar-llegada";
 
 /**
  * Mapa integrado de Google (sin clave de API). Con `SITE.geo` muestra un pin en el punto exacto;
- * sin coordenadas, centra el sector Pichare con un zoom más abierto.
+ * sin coordenadas, centra el sector Pichares con un zoom más abierto.
  */
 export function mapEmbedUrl(geo: { lat: number; lng: number } | null = SITE.geo): string {
-  const q = geo ? `${geo.lat},${geo.lng}` : "Pichare, Pucón, Araucanía, Chile";
-  return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=${geo ? 15 : 13}&hl=es&output=embed`;
+  const q = geo ? `${geo.lat},${geo.lng}` : "Pichares, Pucón, Araucanía, Chile";
+  return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=${geo ? 14 : 13}&hl=es&output=embed`;
 }

@@ -58,11 +58,11 @@ export default function House({
     const ratio = wide ? (ratioOf(m) < 1.2 ? 16 / 10 : Math.min(Math.max(ratioOf(m), 1.5), 2.2)) : 4 / 5;
     return (
       <li key={m.id} className={wide ? "col-span-2" : ""} data-reveal style={{ "--i": i } as React.CSSProperties}>
-        <LightboxTrigger index={indexOf(m)} label={label} className="group card-border block overflow-hidden rounded-photo">
+        <LightboxTrigger index={indexOf(m)} label={label} className="group photo-frame block">
           <Photo
             media={m}
             alt={label}
-            className="w-full"
+            className="photo-frame-inner w-full"
             style={{ aspectRatio: ratio }}
             sizes={wide ? "(min-width:1280px) 700px, (min-width:1024px) 56vw, 100vw" : "(min-width:1280px) 350px, (min-width:1024px) 28vw, 50vw"}
             imgClassName="photo-zoom"

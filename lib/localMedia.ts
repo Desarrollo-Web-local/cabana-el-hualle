@@ -34,7 +34,7 @@ const LOCAL: Record<MediaSection, LocalPhoto[]> = {
     { file: "cabana-noche", width: 1200, height: 900, caption: "Iluminación cálida entre hualles y coigües", alt: "La cabaña con las ventanas iluminadas de noche entre los árboles", position: "50% 45%" },
   ],
   coilaco: [{ file: "rio-coilaco", width: 1144, height: 1539, caption: "Río Coilaco", alt: "Río Coilaco de aguas claras corriendo entre piedras y helechos" }],
-  liucura: [{ file: "rio-liucura", width: 1144, height: 831, caption: "Aguas cristalinas a 100 metros", alt: "Río Liucura con un pozón tranquilo y orilla de piedras", position: "38% 50%" }],
+  liucura: [{ file: "rio-liucura", width: 1144, height: 831, caption: "Acceso a río", alt: "Río Liucura con un pozón tranquilo y orilla de piedras", position: "38% 50%" }],
   entorno: [{ file: "entorno-quebrada", width: 1000, height: 1333, caption: "Acceso al río", alt: "Quebrada cubierta de bosque nativo con neblina", position: "50% 40%" }],
   anfitrion: [],
 };
