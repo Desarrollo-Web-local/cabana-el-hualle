@@ -11,7 +11,6 @@ export default function Photo({
   alt,
   className = "",
   sizes = "100vw",
-  hero = false,
   imgClassName = "",
   style,
 }: {
@@ -19,8 +18,6 @@ export default function Photo({
   alt: string;
   className?: string;
   sizes?: string;
-  /** Solo la portada: precarga con prioridad alta */
-  hero?: boolean;
   imgClassName?: string;
   /** Estilos del contenedor (por ejemplo aspectRatio) */
   style?: React.CSSProperties;
@@ -37,7 +34,6 @@ export default function Photo({
         fill
         sizes={sizes}
         unoptimized={remote}
-        {...(hero ? { preload: true, loading: "eager" as const, fetchPriority: "high" as const } : {})}
         className={`object-cover ${imgClassName}`}
         style={media.position ? { objectPosition: media.position } : undefined}
       />

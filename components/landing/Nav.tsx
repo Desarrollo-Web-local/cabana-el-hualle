@@ -72,7 +72,7 @@ export default function Nav({ whatsapp, hostName }: { whatsapp: string; hostName
       className={`group/nav fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow,color] duration-300 ease-out motion-reduce:transition-none ${
         solid
           ? "border-piedra/40 bg-ceniza/95 text-coigue shadow-sm backdrop-blur-md"
-          : "on-dark border-ceniza/20 bg-transparent text-ceniza"
+          : "on-dark border-ceniza/20 bg-transparent text-ceniza max-md:border-transparent"
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between gap-6 md:h-20">
